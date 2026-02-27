@@ -1,0 +1,117 @@
+.nuestras-especialidades {
+  background-color: #ffffff;
+  padding: 5rem 0;
+}
+
+.especialidades-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.especialidades-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.especialidades-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  margin-bottom: 1rem;
+}
+
+.especialidades-subtitle {
+  font-size: 1.1rem;
+  color: #4a4a4a;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.especialidades-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.especialidad-card {
+  background-color: #f5f5f5;
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.especialidad-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.sustainability-text {
+  position: absolute;
+  top: -20px;
+  left: -20px;
+  font-size: 4rem;
+  font-weight: 700;
+  color: #d0d0d0;
+  opacity: 0.4;
+  transform: rotate(-15deg);
+  z-index: 0;
+  pointer-events: none;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+
+.card-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  background-color: #e8e8e8;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1e3a5f;
+  margin-bottom: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+.card-description {
+  font-size: 1rem;
+  color: #4a4a4a;
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 968px) {
+  .especialidades-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .especialidades-title {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .especialidades-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .sustainability-text {
+    font-size: 3rem;
+  }
+}
+
