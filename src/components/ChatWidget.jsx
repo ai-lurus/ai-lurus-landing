@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react'
+import React, { useState, useRef, useEffect, useCallback } from 'react'
 import './ChatWidget.css'
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
@@ -8,7 +8,7 @@ const ChatWidget = ({ onClose, initialMessage = '' }) => {
     {
       id: 'welcome',
       type: 'text',
-      content: '¡Hola! Soy el asistente de ai-lurus. ¿En qué puedo ayudarte hoy?',
+      content: '¡Hola! Soy Luru, asistente de ai-lurus. Ayudamos a empresas a crecer con automatización, inteligencia artificial y desarrollo digital — siempre a la medida de cada negocio.\n\n¿En qué giro o industria está tu empresa?',
       timestamp: Date.now(),
       role: 'assistant',
     },
@@ -19,39 +19,16 @@ const ChatWidget = ({ onClose, initialMessage = '' }) => {
   const inputRef = useRef(null)
   const hasSentInitialMessage = useRef(false)
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
-
   useEffect(() => {
-    scrollToBottom()
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages])
 
   useEffect(() => {
-    // Focus input when widget opens
     inputRef.current?.focus()
   }, [])
 
-  useEffect(() => {
-    // Reset flag when initialMessage is cleared (chat closed)
-    if (!initialMessage || !initialMessage.trim()) {
-      hasSentInitialMessage.current = false
-      return
-    }
-    
-    // Send initial message if provided and not already sent
-    if (initialMessage.trim() && !hasSentInitialMessage.current) {
-      hasSentInitialMessage.current = true
-      // Wait a bit for the widget to render, then send the message
-      const messageToSend = initialMessage.trim()
-      setTimeout(() => {
-        handleSendMessageProgrammatically(messageToSend)
-      }, 500)
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialMessage])
-
-  const handleSendMessageProgrammatically = async (messageText) => {
+  // Single send function — eliminates duplication
+  const sendMessage = useCallback(async (messageText) => {
     if (!messageText.trim() || isLoading) return
 
     const userMessage = {
@@ -66,7 +43,6 @@ const ChatWidget = ({ onClose, initialMessage = '' }) => {
     setIsLoading(true)
 
     try {
-      // Get conversation history (only text messages)
       const history = messages
         .filter((msg) => msg.type === 'text')
         .map((msg) => ({
@@ -74,144 +50,76 @@ const ChatWidget = ({ onClose, initialMessage = '' }) => {
           type: msg.type,
           content: msg.content,
           timestamp: msg.timestamp,
+          role: msg.role,
         }))
 
       const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          kind: 'free_text',
-          message: userMessage.content,
-          history: history,
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'free_text', message: userMessage.content, history }),
       })
 
       if (!response.ok) {
         const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.error || `Error ${response.status}: ${response.statusText}`)
+        throw new Error(errorData.error || `Error ${response.status}`)
       }
 
       const data = await response.json()
 
-      // Add assistant messages to chat
       if (data.messages && Array.isArray(data.messages)) {
-        const assistantMessages = data.messages.map((msg) => ({
-          ...msg,
-          role: 'assistant',
-        }))
-        setMessages((prev) => [...prev, ...assistantMessages])
+        setMessages((prev) => [
+          ...prev,
+          ...data.messages.map((msg) => ({ ...msg, role: 'assistant' })),
+        ])
       } else {
-        throw new Error('Invalid response format')
+        throw new Error('Formato de respuesta inválido')
       }
     } catch (error) {
       console.error('Error sending message:', error)
-      let errorText = 'Lo siento, hubo un error al procesar tu mensaje. Por favor, intenta de nuevo.'
-      
-      if (error instanceof TypeError && error.message === 'Failed to fetch') {
-        errorText = 'No se pudo conectar con el servidor. Por favor, verifica que el backend esté corriendo en ' + API_BASE_URL
-      } else if (error instanceof Error) {
-        errorText = error.message || errorText
-      }
-      
-      const errorMessage = {
-        id: `error-${Date.now()}`,
-        type: 'text',
-        content: errorText,
-        timestamp: Date.now(),
-        role: 'assistant',
-      }
-      setMessages((prev) => [...prev, errorMessage])
+      // Do not expose internal URLs or server details to the user
+      const isNetworkError = error instanceof TypeError && error.message === 'Failed to fetch'
+      const errorText = isNetworkError
+        ? 'No se pudo conectar con el servicio. Por favor, intenta de nuevo más tarde.'
+        : 'Lo siento, hubo un error al procesar tu mensaje. Por favor, intenta de nuevo.'
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `error-${Date.now()}`,
+          type: 'text',
+          content: errorText,
+          timestamp: Date.now(),
+          role: 'assistant',
+        },
+      ])
     } finally {
       setIsLoading(false)
       inputRef.current?.focus()
     }
-  }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoading, messages])
 
-  const handleSendMessage = async (e) => {
+  useEffect(() => {
+    if (!initialMessage || !initialMessage.trim()) {
+      hasSentInitialMessage.current = false
+      return
+    }
+    if (!hasSentInitialMessage.current) {
+      hasSentInitialMessage.current = true
+      const messageToSend = initialMessage.trim()
+      setTimeout(() => sendMessage(messageToSend), 500)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialMessage])
+
+  const handleSendMessage = (e) => {
     e.preventDefault()
-    if (!inputValue.trim() || isLoading) return
-
-    const userMessage = {
-      id: `user-${Date.now()}`,
-      type: 'text',
-      content: inputValue.trim(),
-      timestamp: Date.now(),
-      role: 'user',
-    }
-
-    setMessages((prev) => [...prev, userMessage])
+    sendMessage(inputValue)
     setInputValue('')
-    setIsLoading(true)
-
-    try {
-      // Get conversation history (only text messages)
-      const history = messages
-        .filter((msg) => msg.type === 'text')
-        .map((msg) => ({
-          id: msg.id,
-          type: msg.type,
-          content: msg.content,
-          timestamp: msg.timestamp,
-        }))
-
-      const response = await fetch(`${API_BASE_URL}/api/chat`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          kind: 'free_text',
-          message: userMessage.content,
-          history: history,
-        }),
-      })
-
-      if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.error || `Error ${response.status}: ${response.statusText}`)
-      }
-
-      const data = await response.json()
-
-      // Add assistant messages to chat
-      if (data.messages && Array.isArray(data.messages)) {
-        const assistantMessages = data.messages.map((msg) => ({
-          ...msg,
-          role: 'assistant',
-        }))
-        setMessages((prev) => [...prev, ...assistantMessages])
-      } else {
-        throw new Error('Invalid response format')
-      }
-    } catch (error) {
-      console.error('Error sending message:', error)
-      let errorText = 'Lo siento, hubo un error al procesar tu mensaje. Por favor, intenta de nuevo.'
-      
-      if (error instanceof TypeError && error.message === 'Failed to fetch') {
-        errorText = 'No se pudo conectar con el servidor. Por favor, verifica que el backend esté corriendo en ' + API_BASE_URL
-      } else if (error instanceof Error) {
-        errorText = error.message || errorText
-      }
-      
-      const errorMessage = {
-        id: `error-${Date.now()}`,
-        type: 'text',
-        content: errorText,
-        timestamp: Date.now(),
-        role: 'assistant',
-      }
-      setMessages((prev) => [...prev, errorMessage])
-    } finally {
-      setIsLoading(false)
-      inputRef.current?.focus()
-    }
   }
 
   const handleFlowClick = async (optionId) => {
     if (isLoading) return
-
     setIsLoading(true)
 
     try {
@@ -222,57 +130,47 @@ const ChatWidget = ({ onClose, initialMessage = '' }) => {
           type: msg.type,
           content: msg.content,
           timestamp: msg.timestamp,
+          role: msg.role,
         }))
 
       const response = await fetch(`${API_BASE_URL}/api/chat`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          kind: 'flow_click',
-          optionId: optionId,
-          history: history,
-        }),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ kind: 'flow_click', optionId, history }),
       })
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`)
-      }
+      if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`)
 
       const data = await response.json()
 
       if (data.messages && Array.isArray(data.messages)) {
-        const newMessages = data.messages.map((msg) => ({
-          ...msg,
-          role: 'assistant',
-        }))
-        setMessages((prev) => [...prev, ...newMessages])
+        setMessages((prev) => [
+          ...prev,
+          ...data.messages.map((msg) => ({ ...msg, role: 'assistant' })),
+        ])
 
-        // Handle action messages (like scroll)
         data.messages.forEach((msg) => {
           if (msg.type === 'action' && msg.action === 'scroll') {
-            const targetElement = document.getElementById(msg.target)
-            if (targetElement) {
-              targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' })
-              // Close chat after scrolling
-              setTimeout(() => {
-                if (onClose) onClose()
-              }, 500)
+            const target = document.getElementById(msg.target)
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              setTimeout(() => onClose?.(), 500)
             }
           }
         })
       }
     } catch (error) {
       console.error('Error handling flow click:', error)
-      const errorMessage = {
-        id: `error-${Date.now()}`,
-        type: 'text',
-        content: 'Lo siento, hubo un error. Por favor, intenta de nuevo.',
-        timestamp: Date.now(),
-        role: 'assistant',
-      }
-      setMessages((prev) => [...prev, errorMessage])
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `error-${Date.now()}`,
+          type: 'text',
+          content: 'Lo siento, hubo un error. Por favor, intenta de nuevo.',
+          timestamp: Date.now(),
+          role: 'assistant',
+        },
+      ])
     } finally {
       setIsLoading(false)
     }
@@ -296,7 +194,9 @@ const ChatWidget = ({ onClose, initialMessage = '' }) => {
         {messages.map((message) => (
           <div key={message.id} className={`chat-message chat-message-${message.role}`}>
             <div className="chat-message-content">
-              {message.type === 'text' && <p>{message.content}</p>}
+              {message.type === 'text' && (
+                <p style={{ whiteSpace: 'pre-wrap' }}>{message.content}</p>
+              )}
               {message.type === 'options' && (
                 <div className="chat-options">
                   <p>{message.content}</p>
@@ -357,4 +257,3 @@ const ChatWidget = ({ onClose, initialMessage = '' }) => {
 }
 
 export default ChatWidget
-

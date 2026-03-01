@@ -1,103 +1,164 @@
 import React from 'react'
 import './Services.css'
 
-const services = [
+const AutoIcon = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M17 2l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M3 11V9a4 4 0 0 1 4-4h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    <path d="M7 22l-4-4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="M21 13v2a4 4 0 0 1-4 4H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+  </svg>
+)
+
+const AIIcon = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+    <circle cx="9" cy="11" r="1" fill="currentColor"/>
+    <circle cx="12" cy="11" r="1" fill="currentColor"/>
+    <circle cx="15" cy="11" r="1" fill="currentColor"/>
+  </svg>
+)
+
+const DevIcon = () => (
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
+    <path d="M8 21h8M12 17v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+    <path d="M9 8l-2 3 2 3M15 8l2 3-2 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+)
+
+const CompassIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
+    <path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+  </svg>
+)
+
+const catalog = [
   {
-    id: 1,
-    title: 'Consultoría',
-    description: 'Nuestros servicios de consultoría te ayudan a navegar el complejo panorama de TI con facilidad.',
-    icon: 'lightbulb',
-    services: [
-      'Estrategias de TI personalizadas',
-      'Asesoramiento experto de veteranos de la industria',
-      'Análisis integral de negocio'
-    ]
-  },
-  {
-    id: 2,
-    title: 'Desarrollo de Software',
-    description: 'Ofrecemos servicios de desarrollo de software de extremo a extremo para dar vida a tus ideas.',
-    icon: 'code',
-    services: [
-      'Desarrollo de aplicaciones personalizadas',
-      'Metodologías ágiles',
-      'Soluciones escalables para cualquier tamaño de negocio'
-    ]
-  },
-  {
-    id: 3,
+    id: 'automatizacion',
+    label: 'Automatización',
     title: 'Automatización de Procesos',
-    description: 'Optimizamos tus operaciones mediante soluciones de automatización inteligente adaptadas a las necesidades de tu negocio.',
-    icon: 'shield',
+    tagline: 'Más resultados, menos trabajo manual',
+    description: 'Conectamos las herramientas que ya usas para que trabajen solas. Desde flujos simples hasta pipelines completos, diseñamos soluciones que se adaptan a tu operación actual.',
     services: [
-      'Automatización y optimización de flujos de trabajo',
-      'Integración de sistemas y herramientas existentes',
-      'Monitoreo y mejora continua'
-    ]
+      'Integración de herramientas y sistemas existentes',
+      'Flujos de seguimiento, notificaciones y reportes automáticos',
+      'Dashboards e indicadores de negocio en tiempo real',
+    ],
+    Icon: AutoIcon,
+    chatPrompt: 'Me interesa automatizar procesos en mi empresa, ¿qué soluciones tienen?',
   },
   {
-    id: 4,
-    title: 'Implementación de Hardware',
-    description: 'Aseguramos que tu negocio tenga la infraestructura física adecuada para respaldar tus operaciones.',
-    icon: 'headset',
+    id: 'ia-conversacional',
+    label: 'IA Conversacional',
+    title: 'Asistentes con Inteligencia Artificial',
+    tagline: 'Texto o voz, en el canal que elijas',
+    description: 'Diseñamos agentes de IA que atienden, orientan y resuelven — por texto o por voz, en los canales que tu empresa ya usa o necesita. Desde atención al cliente hasta asistentes internos para tu equipo.',
     services: [
-      'Instalación y configuración de equipos necesarios',
-      'Integración con sistemas existentes',
-      'Mantenimiento continuo y soporte técnico'
-    ]
-  }
+      'Asistentes de texto y voz para atención al cliente',
+      'Agentes internos entrenados con el conocimiento de tu empresa',
+      'Integración con cualquier plataforma o canal de comunicación',
+    ],
+    Icon: AIIcon,
+    chatPrompt: 'Me interesa un asistente con IA para mi empresa, ¿qué opciones tienen?',
+  },
 ]
 
-const Icon = ({ type }) => {
-  const icons = {
-    lightbulb: (
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 2V4M12 20V22M4 12H2M6.31412 6.31412L4.8999 4.8999M17.6859 6.31412L19.1001 4.8999M6.31412 17.69L4.8999 19.1042M17.6859 17.69L19.1001 19.1042M22 12H20M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M12 9V13M12 13L10 15M12 13L14 15" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    ),
-    code: (
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M8 6L4 12L8 18M16 6L20 12L16 18" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    ),
-    shield: (
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 22C12 22 20 18 20 12V5L12 2L4 5V12C4 18 12 22 12 22Z" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M9 12L11 14L15 10" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    ),
-    headset: (
-      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M3 18V12C3 9.61305 3.94821 7.32387 5.63604 5.63604C7.32387 3.94821 9.61305 3 12 3C14.3869 3 16.6761 3.94821 18.364 5.63604C20.0518 7.32387 21 9.61305 21 12V18" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M21 19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H18C17.4696 21 16.9609 20.7893 16.5858 20.4142C16.2107 20.0391 16 19.5304 16 19V15C16 14.4696 16.2107 13.9609 16.5858 13.5858C16.9609 13.2107 17.4696 13 18 13H21V19Z" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M3 19C3 19.5304 3.21071 20.0391 3.58579 20.4142C3.96086 20.7893 4.46957 21 5 21H6C6.53043 21 7.03914 20.7893 7.41421 20.4142C7.78929 20.0391 8 19.5304 8 19V15C8 14.4696 7.78929 13.9609 7.41421 13.5858C7.03914 13.2107 6.53043 13 6 13H3V19Z" stroke="#1a1a1a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-      </svg>
-    )
+const Services = ({ onOpenChat }) => {
+  const handleConsultar = (prompt) => {
+    onOpenChat(prompt)
   }
-  
-  return icons[type] || icons.lightbulb
-}
 
-const Services = () => {
   return (
     <section className="services" id="servicios">
       <div className="services-container">
-        <div className="services-grid">
-          {services.map((service) => (
-            <div key={service.id} className="service-card">
-              <div className="service-icon">
-                <Icon type={service.icon} />
+        <div className="services-header">
+          <span className="services-eyebrow">Catálogo de Servicios</span>
+          <h2 className="services-title">¿Qué podemos construir para tu empresa?</h2>
+          <p className="services-subtitle">
+            Nuestra IA puede ayudarte a identificar qué necesitas.{' '}
+            <button className="services-chat-link" onClick={() => onOpenChat('')}>
+              Pregúntale directamente.
+            </button>
+          </p>
+        </div>
+
+        {/* Quick-win services */}
+        <div className="catalog-grid">
+          {catalog.map((item) => (
+            <div key={item.id} className="catalog-card">
+              <div className="catalog-card-top">
+                <div className="catalog-icon">
+                  <item.Icon />
+                </div>
+                <span className="catalog-label">{item.label}</span>
               </div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-description">{service.description}</p>
-              <ul className="service-list">
-                {service.services.map((item, index) => (
-                  <li key={index} className="service-item">{item}</li>
+              <h3 className="catalog-title">{item.title}</h3>
+              <p className="catalog-tagline">{item.tagline}</p>
+              <p className="catalog-description">{item.description}</p>
+              <ul className="catalog-services">
+                {item.services.map((s, i) => (
+                  <li key={i}>{s}</li>
                 ))}
               </ul>
             </div>
           ))}
+        </div>
+
+        {/* Custom development — featured full-width card */}
+        <div className="dev-card">
+          <div className="dev-card-left">
+            <div className="dev-card-top">
+              <div className="catalog-icon catalog-icon--light">
+                <DevIcon />
+              </div>
+              <span className="catalog-label catalog-label--light">Desarrollo a la Medida</span>
+            </div>
+            <h3 className="dev-card-title">Desarrollo Digital a la Medida</h3>
+            <p className="dev-card-tagline">Web, apps, webapps y sistemas con IA integrada</p>
+            <p className="dev-card-description">
+              Construimos desde una landing page hasta una plataforma completa. Sitios web, aplicaciones, webapps y sistemas internos diseñados exactamente para lo que tu empresa necesita, con la tecnología que corresponde a cada caso.
+            </p>
+            <ul className="dev-card-services">
+              <li>Sitios web, landing pages y portales de cliente o proveedor</li>
+              <li>Aplicaciones web y webapps a medida</li>
+              <li>Sistemas internos con inteligencia artificial integrada</li>
+            </ul>
+          </div>
+          <div className="dev-card-right">
+            <a href="mailto:contacto@ai-lurus.com" className="dev-cta-primary">
+              Agendar una llamada
+            </a>
+          </div>
+        </div>
+
+        {/* Diagnóstico Digital — entry point */}
+        <div className="diagnostico-card">
+          <div className="diagnostico-badge">
+            <CompassIcon />
+            Recomendado para empezar
+          </div>
+          <div className="diagnostico-content">
+            <div className="diagnostico-text">
+              <h3 className="diagnostico-title">Diagnóstico Digital</h3>
+              <p className="diagnostico-tagline">¿No sabes por dónde empezar?</p>
+              <p className="diagnostico-description">
+                Una sesión de 2 a 3 horas con los socios de tu empresa para mapear procesos, identificar cuellos de botella y diseñar una hoja de ruta tecnológica concreta. El costo puede descontarse si contratan un servicio mayor.
+              </p>
+            </div>
+            <div className="diagnostico-actions">
+              <button
+                className="diagnostico-cta-primary"
+                onClick={() => handleConsultar('Me interesa el Diagnóstico Digital, ¿cómo funciona y qué incluye?')}
+              >
+                Consultar con IA
+              </button>
+              <a href="mailto:contacto@ai-lurus.com" className="diagnostico-cta-secondary">
+                Agendar por email
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -105,4 +166,3 @@ const Services = () => {
 }
 
 export default Services
-
