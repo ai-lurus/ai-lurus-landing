@@ -1,164 +1,123 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import './Hero.css'
+
+const PHRASES = [
+  '¿Qué te está robando más tiempo en tu operación?',
+  '¿Qué proceso te gustaría dejar de hacer a mano?',
+  '¿Tus herramientas no se comunican entre sí?',
+  '¿Necesitas atender clientes fuera de tu horario?',
+  '¿Tu equipo lleva el control en Excel?',
+  'Escribe tu problema y lo analizamos juntos.',
+]
+
+const CheckIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+    <polyline points="20 6 9 17 4 12"/>
+  </svg>
+)
+
+const ArrowRightIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <line x1="5" y1="12" x2="19" y2="12"/>
+    <polyline points="12 5 19 12 12 19"/>
+  </svg>
+)
 
 const Hero = ({ onOpenChat }) => {
   const [query, setQuery] = useState('')
+  const [placeholder, setPlaceholder] = useState('')
+  const phraseRef = useRef({ pi: 0, ci: 0, del: false, timer: null })
+
+  useEffect(() => {
+    const state = phraseRef.current
+
+    const tick = () => {
+      const phrase = PHRASES[state.pi]
+      if (!state.del) {
+        state.ci++
+        setPlaceholder(phrase.slice(0, state.ci))
+        if (state.ci === phrase.length) {
+          state.del = true
+          state.timer = setTimeout(tick, 2200)
+        } else {
+          state.timer = setTimeout(tick, 45)
+        }
+      } else {
+        state.ci--
+        setPlaceholder(phrase.slice(0, state.ci))
+        if (state.ci === 0) {
+          state.del = false
+          state.pi = (state.pi + 1) % PHRASES.length
+          state.timer = setTimeout(tick, 400)
+        } else {
+          state.timer = setTimeout(tick, 22)
+        }
+      }
+    }
+
+    state.timer = setTimeout(tick, 900)
+    return () => clearTimeout(state.timer)
+  }, [])
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    if (query.trim()) {
-      onOpenChat(query.trim())
-      setQuery('')
-    }
+    onOpenChat(query.trim() || '')
+    setQuery('')
   }
 
   return (
     <section className="hero" id="inicio">
-      <div className="hero-container">
-        <div className="hero-left">
-          <h1 className="hero-title">
-            Tecnología que Funciona<br />
-            para tu Negocio
-          </h1>
-          <p className="hero-subtitle">
-            Automatización, IA y desarrollo web para empresas que quieren crecer sin complicarse.
-          </p>
-          <form className="hero-form" onSubmit={handleSubmit}>
-            <input
-              type="text"
-              className="hero-input"
-              placeholder="¿Qué proceso quieres automatizar?"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <button type="submit" className="hero-submit">
-              Consultar con IA
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </button>
-          </form>
-          <p className="hero-hint">
-            Nuestra IA te ayuda a identificar qué solución necesita tu empresa.
-          </p>
-        </div>
-        <div className="hero-right">
-          <div className="hero-graphic">
-            <img
-              src="/images/red-panda.png"
-              alt="ai-lurus mascot"
-              className="hero-image"
-              onError={(e) => {
-                e.target.style.display = 'none'
-                const svg = e.target.nextElementSibling
-                if (svg) svg.style.display = 'block'
-              }}
-            />
-            <svg width="100%" height="100%" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg" className="hero-svg-fallback" style={{display: 'none'}}>
-              <defs>
-                <filter id="glow">
-                  <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
-                  <feMerge>
-                    <feMergeNode in="coloredBlur"/>
-                    <feMergeNode in="SourceGraphic"/>
-                  </feMerge>
-                </filter>
-                <radialGradient id="glowGradient" cx="50%" cy="50%">
-                  <stop offset="0%" stopColor="#00D4FF" stopOpacity="1"/>
-                  <stop offset="100%" stopColor="#00D4FF" stopOpacity="0.3"/>
-                </radialGradient>
-              </defs>
-              <g className="wireframe-group">
-                <circle cx="250" cy="120" r="4" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="230" cy="110" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="270" cy="110" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="250" cy="100" r="3.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="240" cy="95" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="260" cy="95" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="220" cy="105" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="280" cy="105" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="235" cy="115" r="5" fill="#00D4FF" filter="url(#glow)" opacity="0.9"/>
-                <circle cx="265" cy="115" r="5" fill="#00D4FF" filter="url(#glow)" opacity="0.9"/>
-                <circle cx="235" cy="115" r="2" fill="#00D4FF"/>
-                <circle cx="265" cy="115" r="2" fill="#00D4FF"/>
-                <circle cx="250" cy="130" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="245" cy="135" r="2" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="255" cy="135" r="2" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="250" cy="180" r="4" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="230" cy="190" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="270" cy="190" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="250" cy="200" r="4" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="240" cy="210" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="260" cy="210" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="210" cy="160" r="3.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="200" cy="150" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="205" cy="145" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="215" cy="155" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="200" cy="165" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="290" cy="175" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="285" cy="185" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="295" cy="185" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="240" cy="220" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="260" cy="220" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="240" cy="235" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="260" cy="235" r="3" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="250" cy="250" r="3.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="245" cy="265" r="3" fill="#0066CC" filter="url(#glow)"/>
-                <circle cx="250" cy="280" r="3.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="245" cy="295" r="3" fill="#0066CC" filter="url(#glow)"/>
-                <circle cx="250" cy="310" r="3.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="245" cy="325" r="3" fill="#0066CC" filter="url(#glow)"/>
-                <circle cx="250" cy="340" r="3.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="250" cy="160" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="235" cy="170" r="2" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="265" cy="170" r="2" fill="#00D4FF" filter="url(#glow)"/>
-                <circle cx="250" cy="190" r="2.5" fill="#00D4FF" filter="url(#glow)"/>
-                <g stroke="#00D4FF" strokeWidth="1.5" opacity="0.6" filter="url(#glow)">
-                  <line x1="250" y1="120" x2="230" y2="110"/>
-                  <line x1="250" y1="120" x2="270" y2="110"/>
-                  <line x1="250" y1="120" x2="250" y2="100"/>
-                  <line x1="230" y1="110" x2="220" y2="105"/>
-                  <line x1="270" y1="110" x2="280" y2="105"/>
-                  <line x1="250" y1="100" x2="240" y2="95"/>
-                  <line x1="250" y1="100" x2="260" y2="95"/>
-                  <line x1="250" y1="120" x2="235" y2="115"/>
-                  <line x1="250" y1="120" x2="265" y2="115"/>
-                  <line x1="250" y1="120" x2="250" y2="130"/>
-                  <line x1="250" y1="130" x2="245" y2="135"/>
-                  <line x1="250" y1="130" x2="255" y2="135"/>
-                  <line x1="250" y1="130" x2="250" y2="160"/>
-                  <line x1="250" y1="160" x2="250" y2="180"/>
-                  <line x1="250" y1="180" x2="230" y2="190"/>
-                  <line x1="250" y1="180" x2="270" y2="190"/>
-                  <line x1="250" y1="180" x2="250" y2="200"/>
-                  <line x1="230" y1="190" x2="235" y2="170"/>
-                  <line x1="270" y1="190" x2="265" y2="170"/>
-                  <line x1="250" y1="200" x2="240" y2="210"/>
-                  <line x1="250" y1="200" x2="260" y2="210"/>
-                  <line x1="250" y1="200" x2="250" y2="190"/>
-                  <line x1="250" y1="160" x2="210" y2="160"/>
-                  <line x1="210" y1="160" x2="200" y2="150"/>
-                  <line x1="210" y1="160" x2="205" y2="145"/>
-                  <line x1="210" y1="160" x2="215" y2="155"/>
-                  <line x1="210" y1="160" x2="200" y2="165"/>
-                  <line x1="270" y1="190" x2="290" y2="175"/>
-                  <line x1="290" y1="175" x2="285" y2="185"/>
-                  <line x1="290" y1="175" x2="295" y2="185"/>
-                  <line x1="240" y1="210" x2="240" y2="220"/>
-                  <line x1="260" y1="210" x2="260" y2="220"/>
-                  <line x1="240" y1="220" x2="240" y2="235"/>
-                  <line x1="260" y1="220" x2="260" y2="235"/>
-                  <line x1="250" y1="200" x2="250" y2="250"/>
-                  <line x1="250" y1="250" x2="245" y2="265"/>
-                  <line x1="245" y1="265" x2="250" y2="280"/>
-                  <line x1="250" y1="280" x2="245" y2="295"/>
-                  <line x1="245" y1="295" x2="250" y2="310"/>
-                  <line x1="250" y1="310" x2="245" y2="325"/>
-                  <line x1="245" y1="325" x2="250" y2="340"/>
-                </g>
-              </g>
-            </svg>
+      <div className="hero__bg" aria-hidden="true" />
+      <div className="hero__gradient" aria-hidden="true" />
+      <div className="hero__grid" aria-hidden="true" />
+
+      <div className="container">
+        <div className="hero__content">
+
+          <div className="hero__badge fade-in">
+            <div className="hero__badge-dot" />
+            Automatización · IA · Desarrollo Web
           </div>
+
+          <h1 className="hero__title fade-in fade-in-delay-1">
+            Tu empresa,<br /><span className="hero__title-accent">digitalizada</span> y automatizada.
+          </h1>
+
+          <p className="hero__subtitle fade-in fade-in-delay-2">
+            Conectamos tus herramientas, automatizamos procesos y construimos sistemas con IA a la medida para tu negocio.
+          </p>
+
+          <div className="fade-in fade-in-delay-3">
+            <form className="hero__input-wrap" onSubmit={handleSubmit}>
+              <input
+                type="text"
+                className="hero__input"
+                placeholder={placeholder}
+                value={query}
+                onChange={e => setQuery(e.target.value)}
+                aria-label="Describe tu problema"
+                autoComplete="off"
+              />
+              <button type="submit" className="btn btn-primary">
+                Descubre qué necesitas
+                <ArrowRightIcon />
+              </button>
+            </form>
+            <p className="hero__microcopy">Describe tu problema — agenda un diagnóstico gratuito.</p>
+          </div>
+
+          <div className="hero__ctas fade-in fade-in-delay-4">
+            <a href="#servicios" className="btn btn-ghost">Ver servicios</a>
+            <a href="#proceso" className="btn btn-ghost">Cómo trabajamos</a>
+          </div>
+
+          <div className="hero__chips fade-in fade-in-delay-4">
+            <div className="chip"><CheckIcon /> Resultados en semanas</div>
+            <div className="chip"><CheckIcon /> Sin jerga técnica</div>
+            <div className="chip"><CheckIcon /> Soporte continuo</div>
+            <div className="chip"><CheckIcon /> Diagnóstico gratuito</div>
+          </div>
+
         </div>
       </div>
     </section>

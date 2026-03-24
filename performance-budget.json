@@ -1,0 +1,34 @@
+{
+  "comment": "Performance budget — sizes in bytes. Run: npm run perf:budget",
+  "bundles": {
+    "vendor": {
+      "maxSize": 200000,
+      "maxGzip": 65000,
+      "description": "React + ReactDOM vendor chunk"
+    },
+    "index": {
+      "maxSize": 40000,
+      "maxGzip": 12000,
+      "description": "Main app bundle"
+    },
+    "ChatWidget": {
+      "maxSize": 20000,
+      "maxGzip": 8000,
+      "description": "Lazy-loaded chat widget"
+    }
+  },
+  "css": {
+    "maxTotalSize": 35000,
+    "maxTotalGzip": 9000,
+    "description": "All CSS combined"
+  },
+  "images": {
+    "maxPerFile": 200000,
+    "description": "Max size per image in public/"
+  },
+  "totals": {
+    "maxInitialJs": 220000,
+    "maxInitialJsGzip": 70000,
+    "description": "vendor + index chunks only (lazy chunks excluded)"
+  }
+}

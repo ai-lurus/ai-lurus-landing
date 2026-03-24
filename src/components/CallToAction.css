@@ -46,17 +46,19 @@
   font-size: 1rem;
   font-family: inherit;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: var(--transition-premium);
   letter-spacing: -0.01em;
 }
 
 .cta-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(0, 212, 255, 0.4);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-btn-hover);
+  background: var(--gradient-accent-reverse);
 }
 
 .cta-btn-primary:active {
-  transform: translateY(0);
+  transform: scale(0.97) translateY(0);
+  box-shadow: none;
 }
 
 .cta-btn-secondary {
@@ -68,12 +70,13 @@
   text-decoration: none;
   font-size: 1rem;
   font-weight: 500;
-  transition: all 0.2s ease;
+  transition: var(--transition-smooth);
 }
 
 .cta-btn-secondary:hover {
-  border-color: var(--color-text);
-  background-color: var(--color-bg-light);
+  border-color: rgba(0, 212, 255, 0.5);
+  color: var(--color-primary-dark);
+  background-color: rgba(0, 212, 255, 0.04);
 }
 
 @media (max-width: 640px) {

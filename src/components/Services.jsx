@@ -1,168 +1,157 @@
 import React from 'react'
 import './Services.css'
 
-const AutoIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M17 2l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M3 11V9a4 4 0 0 1 4-4h14" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <path d="M7 22l-4-4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <path d="M21 13v2a4 4 0 0 1-4 4H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+const BotIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="11" width="18" height="10" rx="2"/>
+    <path d="M12 11V7"/>
+    <circle cx="12" cy="5" r="2"/>
+    <path d="M8 15h.01M12 15h.01M16 15h.01"/>
   </svg>
 )
 
-const AIIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-    <circle cx="9" cy="11" r="1" fill="currentColor"/>
-    <circle cx="12" cy="11" r="1" fill="currentColor"/>
-    <circle cx="15" cy="11" r="1" fill="currentColor"/>
+const WorkflowIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="3" width="6" height="6" rx="1"/>
+    <rect x="15" y="3" width="6" height="6" rx="1"/>
+    <rect x="9" y="15" width="6" height="6" rx="1"/>
+    <path d="M6 9v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V9"/>
+    <path d="M12 12v3"/>
   </svg>
 )
 
-const DevIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
-    <path d="M8 21h8M12 17v4" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
-    <path d="M9 8l-2 3 2 3M15 8l2 3-2 3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+const LayersIcon = () => (
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+    <polyline points="2 17 12 22 22 17"/>
+    <polyline points="2 12 12 17 22 12"/>
   </svg>
 )
 
-const CompassIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2"/>
-    <path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+const CheckIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="check-icon" aria-hidden="true">
+    <polyline points="20 6 9 17 4 12"/>
   </svg>
 )
 
-const catalog = [
+const CheckCircleIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+    <polyline points="22 4 12 14.01 9 11.01"/>
+  </svg>
+)
+
+const StarIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" strokeWidth="1" aria-hidden="true">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+  </svg>
+)
+
+const CalendarIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+    <line x1="16" y1="2" x2="16" y2="6"/>
+    <line x1="8" y1="2" x2="8" y2="6"/>
+    <line x1="3" y1="10" x2="21" y2="10"/>
+  </svg>
+)
+
+const MessageCircleIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+  </svg>
+)
+
+const services = [
   {
-    id: 'automatizacion',
-    label: 'Automatización',
-    title: 'Automatización de Procesos',
-    tagline: 'Más resultados, menos trabajo manual',
-    description: 'Conectamos las herramientas que ya usas para que trabajen solas. Desde flujos simples hasta pipelines completos, diseñamos soluciones que se adaptan a tu operación actual.',
-    services: [
-      'Integración de herramientas y sistemas existentes',
-      'Flujos de seguimiento, notificaciones y reportes automáticos',
-      'Dashboards e indicadores de negocio en tiempo real',
+    Icon: BotIcon,
+    tagline: 'Tu negocio respondiendo clientes las 24 horas.',
+    title: 'Asistentes con IA',
+    body: 'Atiende clientes, responde preguntas y captura oportunidades sin depender del horario de tu equipo. Asistentes entrenados con la información real de tu negocio para web, WhatsApp y más.',
+    features: [
+      'Atención 24/7 para clientes y prospectos',
+      'Respuestas basadas en info de tu negocio',
+      'Captura automática de leads y consultas',
+      'Panel de conversaciones y reportes',
     ],
-    Icon: AutoIcon,
-    chatPrompt: 'Me interesa automatizar procesos en mi empresa, ¿qué soluciones tienen?',
+    price: <><strong>Desde $4,900 MXN</strong> + mensualidad operativa</>,
   },
   {
-    id: 'ia-conversacional',
-    label: 'IA Conversacional',
-    title: 'Asistentes con Inteligencia Artificial',
-    tagline: 'Texto o voz, en el canal que elijas',
-    description: 'Diseñamos agentes de IA que atienden, orientan y resuelven — por texto o por voz, en los canales que tu empresa ya usa o necesita. Desde atención al cliente hasta asistentes internos para tu equipo.',
-    services: [
-      'Asistentes de texto y voz para atención al cliente',
-      'Agentes internos entrenados con el conocimiento de tu empresa',
-      'Integración con cualquier plataforma o canal de comunicación',
+    Icon: WorkflowIcon,
+    tagline: 'Tu equipo enfocado en crecer, no en capturar datos.',
+    title: 'Automatización de Procesos',
+    body: 'Haz que tus herramientas trabajen juntas y elimina tareas manuales que consumen tiempo. Si hoy tu operación depende de copiar datos o perseguir pendientes, aquí es donde más valor puedes recuperar.',
+    features: [
+      'Integración con CRM y herramientas actuales',
+      'Seguimiento automático de leads',
+      'Notificaciones, alertas y reportes en vivo',
+      'Flujos diseñados para tu operación',
     ],
-    Icon: AIIcon,
-    chatPrompt: 'Me interesa un asistente con IA para mi empresa, ¿qué opciones tienen?',
+    price: <><strong>Desde $19,900 MXN</strong> + mensualidad operativa</>,
+  },
+  {
+    Icon: LayersIcon,
+    tagline: 'Sistemas que crecen contigo, hechos a tu medida.',
+    title: 'Soluciones a la Medida',
+    body: 'Cuando tu empresa necesita algo más que una automatización puntual, diseñamos la solución completa: sistemas, agentes de IA y plataformas web para operaciones complejas.',
+    features: [
+      'Agentes de IA para operaciones internas',
+      'Sistemas y plataformas web a la medida',
+      'Integraciones avanzadas multi-herramienta',
+      'Preparadas para escalar con tu empresa',
+    ],
+    price: <><strong>Desde $45,000 MXN</strong> · Cotización según alcance</>,
   },
 ]
 
-const Services = ({ onOpenChat }) => {
-  const handleConsultar = (prompt) => {
-    onOpenChat(prompt)
-  }
+const Services = ({ onOpenChat }) => (
+  <section className="services section" id="servicios">
+    <div className="container">
+      <div className="services__header">
+        <span className="section-label fade-in">SERVICIOS</span>
+        <h2 className="services__title fade-in">¿Qué podemos construir para tu empresa?</h2>
+        <p className="section-subtitle fade-in fade-in-delay-1">
+          Hacemos que la inteligencia artificial trabaje para tu negocio, sin que tengas que ser experto en tecnología.{' '}
+          <a href="#contacto" style={{ color: 'var(--color-primary)', fontWeight: 500 }}>¿No sabes por dónde empezar? Hablemos.</a>
+        </p>
+      </div>
+      <div className="services__grid">
+        {services.map((s, i) => (
+          <div key={s.title} className={`service-card fade-in fade-in-delay-${i + 1}`}>
+            <div className="service-card__icon"><s.Icon /></div>
+            <div className="service-card__tagline">{s.tagline}</div>
+            <h3 className="service-card__title">{s.title}</h3>
+            <p className="service-card__body">{s.body}</p>
+            <ul className="service-card__features">
+              {s.features.map((f) => (
+                <li key={f}><CheckIcon /> {f}</li>
+              ))}
+            </ul>
+            <div className="service-card__price">{s.price}</div>
+          </div>
+        ))}
 
-  return (
-    <section className="services" id="servicios">
-      <div className="services-container">
-        <div className="services-header">
-          <span className="services-eyebrow">Catálogo de Servicios</span>
-          <h2 className="services-title">¿Qué podemos construir para tu empresa?</h2>
-          <p className="services-subtitle">
-            Nuestra IA puede ayudarte a identificar qué necesitas.{' '}
-            <button className="services-chat-link" onClick={() => onOpenChat('')}>
-              Pregúntale directamente.
-            </button>
-          </p>
-        </div>
-
-        {/* Quick-win services */}
-        <div className="catalog-grid">
-          {catalog.map((item) => (
-            <div key={item.id} className="catalog-card">
-              <div className="catalog-card-top">
-                <div className="catalog-icon">
-                  <item.Icon />
-                </div>
-                <span className="catalog-label">{item.label}</span>
-              </div>
-              <h3 className="catalog-title">{item.title}</h3>
-              <p className="catalog-tagline">{item.tagline}</p>
-              <p className="catalog-description">{item.description}</p>
-              <ul className="catalog-services">
-                {item.services.map((s, i) => (
-                  <li key={i}>{s}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        {/* Custom development — featured full-width card */}
-        <div className="dev-card">
-          <div className="dev-card-left">
-            <div className="dev-card-top">
-              <div className="catalog-icon catalog-icon--light">
-                <DevIcon />
-              </div>
-              <span className="catalog-label catalog-label--light">Desarrollo a la Medida</span>
-            </div>
-            <h3 className="dev-card-title">Desarrollo Digital a la Medida</h3>
-            <p className="dev-card-tagline">Web, apps, webapps y sistemas con IA integrada</p>
-            <p className="dev-card-description">
-              Construimos desde una landing page hasta una plataforma completa. Sitios web, aplicaciones, webapps y sistemas internos diseñados exactamente para lo que tu empresa necesita, con la tecnología que corresponde a cada caso.
-            </p>
-            <ul className="dev-card-services">
-              <li>Sitios web, landing pages y portales de cliente o proveedor</li>
-              <li>Aplicaciones web y webapps a medida</li>
-              <li>Sistemas internos con inteligencia artificial integrada</li>
+        <div className="diagnostic-card fade-in">
+          <div>
+            <div className="diag-badge"><StarIcon />&nbsp;Recomendado para empezar</div>
+            <h3 className="diag-title">Diagnóstico Gratuito</h3>
+            <p className="diag-sub">¿No sabes por dónde empezar?</p>
+            <p className="diag-body">Revisamos tu operación, entendemos el proceso que quieres mejorar y te decimos qué tiene sentido automatizar primero. Sales con claridad sobre el problema, la prioridad y la mejor ruta para avanzar.</p>
+            <ul className="diag-features">
+              <li><CheckCircleIcon /> Llamada de diagnóstico de 30 minutos</li>
+              <li><CheckCircleIcon /> Revisión de proceso, herramientas y objetivo</li>
+              <li><CheckCircleIcon /> Recomendación clara del siguiente paso</li>
             </ul>
           </div>
-          <div className="dev-card-right">
-            <a href="mailto:contacto@ai-lurus.com" className="dev-cta-primary">
-              Agendar una llamada
-            </a>
-          </div>
-        </div>
-
-        {/* Diagnóstico Digital — entry point */}
-        <div className="diagnostico-card">
-          <div className="diagnostico-badge">
-            <CompassIcon />
-            Recomendado para empezar
-          </div>
-          <div className="diagnostico-content">
-            <div className="diagnostico-text">
-              <h3 className="diagnostico-title">Diagnóstico Digital</h3>
-              <p className="diagnostico-tagline">¿No sabes por dónde empezar?</p>
-              <p className="diagnostico-description">
-                Una sesión de 2 a 3 horas con los socios de tu empresa para mapear procesos, identificar cuellos de botella y diseñar una hoja de ruta tecnológica concreta. El costo puede descontarse si contratan un servicio mayor.
-              </p>
-            </div>
-            <div className="diagnostico-actions">
-              <button
-                className="diagnostico-cta-primary"
-                onClick={() => handleConsultar('Me interesa el Diagnóstico Digital, ¿cómo funciona y qué incluye?')}
-              >
-                Consultar con IA
-              </button>
-              <a href="mailto:contacto@ai-lurus.com" className="diagnostico-cta-secondary">
-                Agendar por email
-              </a>
-            </div>
+          <div className="diag-ctas">
+            <div className="diag-price"><strong>Sin costo</strong>100% gratuito</div>
+            <a href="#contacto" className="btn btn-primary"><CalendarIcon />&nbsp;Agendar diagnóstico</a>
+            <button className="btn btn-ghost" onClick={() => onOpenChat('')}><MessageCircleIcon />&nbsp;Hablar con nosotros</button>
           </div>
         </div>
       </div>
-    </section>
-  )
-}
+    </div>
+  </section>
+)
 
 export default Services

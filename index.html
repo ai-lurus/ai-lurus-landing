@@ -1,8 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO -->
@@ -16,6 +18,10 @@
     <meta property="og:url" content="https://ai-lurus.com" />
     <meta property="og:title" content="ai-lurus — Automatización e IA para tu Empresa" />
     <meta property="og:description" content="Automatización de procesos, chatbots con IA, desarrollo web y seguridad digital para empresas en México. Consulta gratis con nuestra IA." />
+    <meta property="og:image" content="https://ai-lurus.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ai-lurus — Confianza en Tecnología" />
     <meta property="og:locale" content="es_MX" />
     <meta property="og:site_name" content="ai-lurus" />
 
@@ -23,8 +29,9 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="ai-lurus — Automatización e IA para tu Empresa" />
     <meta name="twitter:description" content="Automatización de procesos, chatbots con IA, desarrollo web y seguridad digital para empresas en México." />
+    <meta name="twitter:image" content="https://ai-lurus.com/og-image.png" />
 
-    <!-- Structured Data -->
+    <!-- Structured Data: ProfessionalService / LocalBusiness -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -34,6 +41,11 @@
       "url": "https://ai-lurus.com",
       "email": "contacto@ai-lurus.com",
       "slogan": "Confianza en Tecnología",
+      "image": "https://ai-lurus.com/og-image.png",
+      "areaServed": {
+        "@type": "Country",
+        "name": "México"
+      },
       "address": {
         "@type": "PostalAddress",
         "addressCountry": "MX"
@@ -48,8 +60,100 @@
     }
     </script>
 
+    <!-- Structured Data: BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://ai-lurus.com/#inicio"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Catálogo de Servicios",
+          "item": "https://ai-lurus.com/#servicios"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Sobre Nosotros",
+          "item": "https://ai-lurus.com/#sobre-nosotros"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Contacto",
+          "item": "https://ai-lurus.com/#contacto"
+        }
+      ]
+    }
+    </script>
+
+    <!-- Structured Data: FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué servicios ofrece ai-lurus?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ofrecemos automatización de procesos, asistentes con inteligencia artificial (texto y voz), desarrollo web y de aplicaciones a la medida, y diagnóstico digital para empresas en México."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Trabajan con empresas pequeñas y medianas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Trabajamos con empresas de todos los tamaños. Nuestro Diagnóstico Digital está diseñado precisamente para ayudar a PyMEs a identificar por dónde empezar sin desperdiciar presupuesto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es el Diagnóstico Digital?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es una sesión de 2 a 3 horas con los socios de tu empresa donde mapeamos procesos, identificamos cuellos de botella y diseñamos una hoja de ruta tecnológica concreta. El costo puede descontarse si contratan un servicio mayor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cómo puedo saber qué solución necesita mi empresa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Puedes usar nuestro asistente de IA directamente en la página. Cuéntale el giro de tu empresa o el proceso que quieres mejorar y te dará una recomendación personalizada sin costo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Desarrollan aplicaciones web con IA integrada?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Construimos desde landing pages hasta plataformas completas con inteligencia artificial integrada: sitios web, aplicaciones web, webapps y sistemas internos diseñados a la medida de cada empresa."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <!-- Sitemap reference -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Preload LCP image -->
+    <link rel="preload" as="image" href="/images/red-panda.webp" type="image/webp" />
+
+    <!-- Performance: preconnect & dns-prefetch -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body>
