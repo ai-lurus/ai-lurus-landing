@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import './ChatWidget.css'
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001'
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://ailurus-be.vercel.app'
 
 const ChatWidget = ({ onClose, initialMessage = '' }) => {
   const [messages, setMessages] = useState([

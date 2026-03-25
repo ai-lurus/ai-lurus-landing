@@ -50,7 +50,8 @@ const FAQ = () => {
         </div>
         <div className="faq__list">
           {faqs.map((item, i) => (
-            <div key={i} className={`faq-item fade-in fade-in-delay-${Math.min(i + 1, 4)}${openIndex === i ? ' open' : ''}`}>
+            <div key={i} className={`fade-in fade-in-delay-${Math.min(i + 1, 4)}`}>
+            <div className={`faq-item${openIndex === i ? ' open' : ''}`}>
               <div
                 className="faq-item__q"
                 role="button"
@@ -65,6 +66,7 @@ const FAQ = () => {
               <div className="faq-item__a">
                 <div className="faq-item__a-inner">{item.a}</div>
               </div>
+            </div>
             </div>
           ))}
         </div>
